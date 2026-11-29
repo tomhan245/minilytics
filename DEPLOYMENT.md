@@ -14,7 +14,7 @@ This fork preserves the original Git history and our small integration patch:
 
 ## Upstream updates
 
-`Sync upstream` checks the original `main` hourly, at minute 17 (GitHub may delay scheduled runs). It merges rather than resets, preserving our commits. A new merge reaches this fork's `main` only after `npm ci`, typecheck, tests and build pass. Conflicts, failing checks or a concurrent push stop the update and produce a failed Actions run; the current branch stays unchanged. Resolve that failure before expecting newer upstream code.
+`Sync upstream` checks the original `main` hourly, at minute 17 (GitHub may delay scheduled runs). It merges rather than resets, preserving our commits. A new merge reaches this fork's `main` only after `npm ci`, typecheck, tests and build pass. A conflict only in `wrangler.jsonc` database IDs is resolved by retaining this instance’s existing ID; other configuration changes are kept. Other conflicts, failing checks or a concurrent push stop the update and produce a failed Actions run; the current branch stays unchanged. Resolve that failure before expecting newer upstream code.
 
 You can run the workflow manually from the Actions tab. After 60 days without repository activity GitHub may disable scheduled workflows on public repositories; re-enable `Sync upstream` from Actions if that happens. Check Actions for the last successful run rather than assuming every hourly trigger ran.
 
